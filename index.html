@@ -1,23 +1,106 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gaofei Wang</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gaofei Wang — Feihelium</title>
+<meta name="description" content="Gaofei Wang，山西大同大学数字媒体技术在读。AI 工具、网页制作与信息差，Feihelium 项目。">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3/lib/anime.min.js"></script>
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0b0f14;color:#e6edf3;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:640px;padding:48px 28px}
-h1{font-size:44px;margin:0 0 12px;letter-spacing:.02em}
-p{line-height:1.8;color:#aebac7;margin:10px 0}
-.tag{display:inline-block;border:1px solid #263241;border-radius:999px;padding:4px 12px;margin:14px 6px 0 0;color:#9fd1ff;font-size:14px}
+:root{--canvas:#010102;--surface:#0f1011;--surface2:#141516;--hairline:#23252a;--ink:#f7f8f8;--muted:#d0d6e0;--subtle:#8a8f98;--accent:#5e6ad2;--accent-hover:#828fff}
+*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--ink);font-family:-apple-system,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+nav{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:16px 32px;border-bottom:1px solid var(--hairline);background:rgba(1,1,2,.8);backdrop-filter:blur(12px)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600}.dot{width:22px;height:22px;border-radius:50%;background:conic-gradient(from 180deg,var(--accent),#a5b4fc,var(--accent))}
+nav .links{display:flex;gap:24px;color:var(--subtle);font-size:14px;align-items:center}nav .links a:hover{color:var(--ink)}
+.kbd{border:1px solid var(--hairline);border-radius:6px;padding:2px 8px;font-size:12px;color:var(--subtle);cursor:pointer;background:var(--surface)}
+.hero{max-width:1080px;margin:0 auto;padding:110px 32px 70px;text-align:center;position:relative}
+.hero:before{content:"";position:absolute;inset:-80px 0 auto;height:420px;background:radial-gradient(600px 300px at 50% 0,rgba(94,106,210,.35),transparent 70%);pointer-events:none}
+.badge{display:inline-block;border:1px solid var(--hairline);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:13px;color:var(--muted)}
+h1{font-size:clamp(44px,7vw,80px);line-height:1.05;letter-spacing:-.04em;font-weight:600;margin:28px 0 18px}
+h1 .grad{background:linear-gradient(90deg,#fff,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--subtle);font-size:18px;line-height:1.7;max-width:640px;margin:0 auto}
+.cta{margin-top:36px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{background:var(--accent);color:#fff;padding:12px 26px;border-radius:8px;font-weight:500}.btn:hover{background:var(--accent-hover)}
+.btn.ghost{background:var(--surface);border:1px solid var(--hairline);color:var(--ink)}
+.marquee{overflow:hidden;border-block:1px solid var(--hairline);padding:16px 0;margin-top:70px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.track{display:flex;gap:48px;width:max-content;animation:scroll 26s linear infinite;color:var(--subtle);font-size:15px;white-space:nowrap}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{max-width:1080px;margin:0 auto;padding:70px 32px}
+h2{font-size:36px;letter-spacing:-.02em;margin:0 0 10px}.lead{color:var(--subtle);line-height:1.7;margin:0 0 34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--hairline);border-radius:14px;padding:26px;transition:.25s}
+.card:hover{border-color:#34343a;transform:translateY(-3px)}
+.card h3{margin:0 0 10px;font-size:19px}.card p{color:var(--subtle);line-height:1.7;margin:0;font-size:15px}
+.tag{display:inline-block;margin-top:16px;font-size:12px;color:#a5b4fc;border:1px solid rgba(94,106,210,.45);border-radius:999px;padding:3px 10px}
+#chart{height:340px;background:var(--surface);border:1px solid var(--hairline);border-radius:14px;padding:12px}
+details{background:var(--surface);border:1px solid var(--hairline);border-radius:12px;padding:18px 22px;margin-bottom:12px}
+summary{cursor:pointer;font-weight:500}details p{color:var(--subtle);line-height:1.7}
+footer{border-top:1px solid var(--hairline);padding:34px 32px;color:var(--subtle);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;max-width:1080px;margin:0 auto}
+#palette{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:50;place-items:start center;padding-top:16vh}
+#palette.open{display:grid}
+.box{width:min(520px,92vw);background:var(--surface2);border:1px solid var(--hairline);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.box input{width:100%;background:none;border:0;border-bottom:1px solid var(--hairline);color:var(--ink);padding:16px 20px;font-size:16px;outline:none}
+.box a{display:block;padding:14px 20px;color:var(--muted)}.box a:hover{background:var(--surface)}
+.reveal{opacity:0;transform:translateY(24px)}
 </style>
 </head>
 <body>
-<main>
-<h1>Gaofei Wang</h1>
-<p>山西大同大学数字媒体技术在读，关注 AI 工具、网页制作与信息差。</p>
-<p>正在做 Feihelium 项目。</p>
-<span class="tag">数字媒体技术</span><span class="tag">AI 工具</span><span class="tag">Feihelium</span>
-</main>
+<nav>
+  <div class="logo"><span class="dot"></span>Feihelium</div>
+  <div class="links"><a href="#work">项目</a><a href="#data">数据</a><a href="#faq">问答</a><span class="kbd" id="openPalette">Ctrl K</span></div>
+</nav>
+<header class="hero">
+  <span class="badge">山西大同大学 · 数字媒体技术在读</span>
+  <h1>Gaofei Wang<br><span class="grad">把信息差做成产品</span></h1>
+  <p class="sub">关注 AI 工具、网页制作与国内外信息差。正在做 Feihelium——用免费基础设施和开源 UI，把想法快速部署上线。</p>
+  <div class="cta"><a class="btn" href="#work">看项目</a><a class="btn ghost" href="https://github.com/lisales842" target="_blank" rel="noopener">GitHub</a></div>
+  <div class="marquee"><div class="track" id="track"></div></div>
+</header>
+<section id="work">
+  <h2 class="reveal">正在做的事</h2>
+  <p class="lead reveal">每个项目都跑在真实部署上，不是效果图。</p>
+  <div class="grid">
+    <div class="card reveal"><h3>Feihelium</h3><p>个人品牌与产品实验场：官网、宣传视频、服务引流，全部用开源工具链完成。</p><span class="tag">品牌 / 产品</span></div>
+    <div class="card reveal"><h3>情报爬虫</h3><p>八类目信息差搜集：支付、手机号、AI 订阅优惠、基础设施羊毛，每 15 分钟轮换抓取并核实。</p><span class="tag">数据 / 自动化</span></div>
+    <div class="card reveal"><h3>免费基础设施</h3><p>域名、邮箱、服务器、课程证书——零成本搭建完整的海外工具链，防扣费提醒全覆盖。</p><span class="tag">云 / 域名</span></div>
+    <div class="card reveal"><h3>卫星延时摄影</h3><p>用 Copernicus Sentinel-2 数据做大同大学御东校区 2016–2026 年延时视频。</p><span class="tag">影像 / 数据</span></div>
+  </div>
+</section>
+<section id="data">
+  <h2 class="reveal">技能雷达</h2>
+  <p class="lead reveal">ECharts 渲染，数据为自评熟练度。</p>
+  <div id="chart" class="reveal"></div>
+</section>
+<section id="faq">
+  <h2 class="reveal">常见问题</h2>
+  <p class="lead reveal">Radix 式折叠面板交互。</p>
+  <details class="reveal"><summary>这个页面用什么做的？</summary><p>Linear 设计参数（awesome-design-md）+ MagicUI 式跑马灯 + Anime.js 入场动画 + ECharts 图表 + cmdk 式 Ctrl+K 命令面板，全部来自收藏的开源 UI 项目，单文件部署在 NameOcean 免费服务器。</p></details>
+  <details class="reveal"><summary>怎么联系？</summary><p>GitHub：lisales842。邮箱走自有域名转发。</p></details>
+  <details class="reveal"><summary>Feihelium 是什么？</summary><p>以元素命名法则命名的个人项目品牌：Fei + Helium。域名、邮箱、服务器都按元素周期表排。</p></details>
+</section>
+<footer><span>© 2026 Gaofei Wang · Feihelium</span><span>部署于 NameOcean 免费服务器 · GitHub 自动部署</span></footer>
+<div id="palette"><div class="box">
+  <input id="palInput" placeholder="搜索：项目 / 数据 / 问答 / GitHub">
+  <a href="#work">项目 — 正在做的事</a><a href="#data">数据 — 技能雷达</a><a href="#faq">问答</a><a href="https://github.com/lisales842" target="_blank" rel="noopener">GitHub — lisales842</a>
+</div></div>
+<script>
+const words=['AI 工具','网页制作','信息差','Feihelium','开源 UI','免费基础设施','数据可视化','自动化','域名邮箱','卫星影像'];
+document.getElementById('track').innerHTML=(words.concat(words)).map(w=>'<span>'+w+'</span>').join('');
+anime({targets:'.hero .badge,.hero h1,.hero .sub,.hero .cta',opacity:[0,1],translateY:[26,0],delay:anime.stagger(120),duration:900,easing:'easeOutCubic'});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){anime({targets:e.target,opacity:[0,1],translateY:[24,0],duration:700,easing:'easeOutCubic'});io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+const chart=echarts.init(document.getElementById('chart'));
+chart.setOption({backgroundColor:'transparent',tooltip:{},radar:{indicator:[{name:'AI 工具',max:100},{name:'网页制作',max:100},{name:'信息搜集',max:100},{name:'云基础设施',max:100},{name:'视频影像',max:100},{name:'自动化',max:100}],axisName:{color:'#8a8f98'},splitLine:{lineStyle:{color:'#23252a'}},splitArea:{areaStyle:{color:['rgba(94,106,210,.04)','transparent']}},axisLine:{lineStyle:{color:'#23252a'}}},series:[{type:'radar',data:[{value:[90,78,92,85,72,80],name:'熟练度',areaStyle:{color:'rgba(94,106,210,.35)'},lineStyle:{color:'#828fff'},itemStyle:{color:'#828fff'}}]}]});
+addEventListener('resize',()=>chart.resize());
+const pal=document.getElementById('palette'),inp=document.getElementById('palInput');
+const toggle=open=>{pal.classList.toggle('open',open);if(open)inp.focus()};
+document.getElementById('openPalette').onclick=()=>toggle(true);
+pal.onclick=e=>{if(e.target===pal)toggle(false)};
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();toggle(!pal.classList.contains('open'))}if(e.key==='Escape')toggle(false)});
+inp.oninput=()=>{const q=inp.value.trim();document.querySelectorAll('.box a').forEach(a=>a.style.display=a.textContent.includes(q)?'block':'none')};
+document.querySelectorAll('.box a').forEach(a=>a.onclick=()=>toggle(false));
+</script>
 </body>
 </html>
